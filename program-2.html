@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calisthenics Mastery — Months 7–12</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Syne+Mono&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f2ede8;
+    --bg2: #ece6df;
+    --bg3: #e4ddd5;
+    --ink: #1a1612;
+    --ink2: #3d3630;
+    --ink3: #6b6059;
+    --ink4: #9e9088;
+    --rule: #d4cdc6;
+    --red: #c0392b;
+    --red-soft: rgba(192,57,43,0.1);
+    --blue: #1a4a6e;
+    --blue-soft: rgba(26,74,110,0.1);
+    --gold: #8b6914;
+    --gold-soft: rgba(139,105,20,0.12);
+    --green: #2d6a4f;
+    --green-soft: rgba(45,106,79,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.4rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .logo-block h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    color: var(--bg);
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  .logo-block h1 em {
+    font-style: normal;
+    color: #c8b89a;
+  }
+
+  .logo-block .sub {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: #7a6e65;
+    text-transform: uppercase;
+    margin-top: 0.15rem;
+  }
+
+  .phase-nav {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+  }
+
+  .phase-btn {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.5rem 1.1rem;
+    background: transparent;
+    border: 1px solid #3d3630;
+    color: #7a6e65;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .phase-btn:hover {
+    border-color: #c8b89a;
+    color: var(--bg);
+  }
+
+  .phase-btn.active {
+    background: var(--bg);
+    color: var(--ink);
+    border-color: var(--bg);
+  }
+
+  /* MAIN */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 2.5rem;
+  }
+
+  /* SECTIONS */
+  .phase-section { display: none; }
+  .phase-section.active { display: block; animation: fadeIn 0.25s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* OVERVIEW HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--rule);
+    margin-bottom: 3rem;
+    background: var(--ink);
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #7a6e65;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1;
+    color: var(--bg);
+    letter-spacing: -1.5px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title span { color: #c8b89a; }
+
+  .hero-desc {
+    font-size: 0.9rem;
+    color: #9e9088;
+    line-height: 1.7;
+    max-width: 380px;
+  }
+
+  .hero-right {
+    background: #221e1b;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    border-left: 1px solid #2e2a27;
+  }
+
+  .hero-stat {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid #2e2a27;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .hero-stat:last-child { border-bottom: none; }
+
+  .stat-label {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #5a5550;
+  }
+
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #c8b89a;
+  }
+
+  /* SECTION HEADING */
+  .sec-heading {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.3px;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .sec-heading-sub {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ink4);
+    font-weight: 400;
+  }
+
+  /* WHAT YOU BRING */
+  .bring-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 3rem;
+  }
+
+  .bring-card {
+    background: var(--bg);
+    padding: 1.5rem;
+  }
+
+  .bring-icon {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink4);
+    margin-bottom: 0.5rem;
+  }
+
+  .bring-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .bring-note {
+    font-size: 0.75rem;
+    color: var(--ink4);
+    margin-top: 0.3rem;
+  }
+
+  /* PHASE HEADER */
+  .phase-hero {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    border: 1px solid var(--rule);
+    margin-bottom: 0.4rem;
+    overflow: hidden;
+  }
+
+  .phase-num-block {
+    background: var(--ink);
+    color: #c8b89a;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 4.5rem;
+    line-height: 1;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    min-width: 120px;
+    justify-content: center;
+    letter-spacing: -2px;
+  }
+
+  .phase-info {
+    padding: 1.5rem 2rem;
+    flex: 1;
+  }
+
+  .phase-label {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink4);
+    margin-bottom: 0.3rem;
+  }
+
+  .phase-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.7rem;
+  }
+
+  .phase-desc-text {
+    font-size: 0.88rem;
+    color: var(--ink3);
+    line-height: 1.65;
+    max-width: 600px;
+  }
+
+  /* WEEK GRID */
+  .week-label {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink4);
+    margin: 2rem 0 0.8rem;
+  }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 2.5rem;
+  }
+
+  .day-card {
+    background: var(--bg);
+    padding: 1rem 0.8rem;
+    min-height: 90px;
+  }
+
+  .day-card.rest { background: var(--bg2); }
+
+  .day-num {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 1.5px;
+    color: var(--ink4);
+    margin-bottom: 0.3rem;
+  }
+
+  .day-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  .day-badge {
+    display: inline-block;
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    margin-top: 0.2rem;
+  }
+
+  .badge-push { background: var(--red-soft); color: var(--red); }
+  .badge-pull { background: var(--blue-soft); color: var(--blue); }
+  .badge-legs { background: var(--green-soft); color: var(--green); }
+  .badge-skill { background: var(--gold-soft); color: var(--gold); }
+  .badge-rest { background: var(--bg3); color: var(--ink4); }
+  .badge-rings { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(139,105,20,0.3); }
+
+  /* WORKOUT CARDS */
+  .workouts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .workout-card {
+    background: white;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+
+  .wc-header {
+    padding: 1.1rem 1.4rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .wc-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .wc-sub {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink4);
+    margin-top: 0.25rem;
+  }
+
+  .exercise-list {
+    list-style: none;
+  }
+
+  .ex-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.7rem 1.4rem;
+    border-bottom: 1px solid #f0ebe6;
+    gap: 1rem;
+  }
+
+  .ex-item:last-child { border-bottom: none; }
+
+  .ex-item.warmup {
+    background: var(--bg2);
+    font-style: italic;
+  }
+
+  .ex-name {
+    font-size: 0.87rem;
+    color: var(--ink2);
+    font-weight: 400;
+    flex: 1;
+    line-height: 1.4;
+  }
+
+  .ex-name .ring-marker {
+    color: var(--gold);
+    font-size: 0.7rem;
+    margin-left: 0.25rem;
+  }
+
+  .ex-name .skill-marker {
+    color: var(--red);
+    font-size: 0.7rem;
+    margin-left: 0.25rem;
+  }
+
+  .ex-note {
+    font-size: 0.72rem;
+    color: var(--ink4);
+    margin-top: 0.2rem;
+    line-height: 1.5;
+  }
+
+  .ex-sets {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--red);
+    white-space: nowrap;
+    text-align: right;
+    padding-top: 0.1rem;
+  }
+
+  /* PROGRESSION TABLE */
+  .prog-table-wrap {
+    border: 1px solid var(--rule);
+    overflow-x: auto;
+    margin-bottom: 3rem;
+  }
+
+  .prog-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    background: white;
+  }
+
+  .prog-table th {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink4);
+    text-align: left;
+    padding: 0.9rem 1.2rem;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .prog-table td {
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid #f0ebe6;
+    vertical-align: top;
+    color: var(--ink2);
+    line-height: 1.55;
+  }
+
+  .prog-table tr:last-child td { border-bottom: none; }
+  .prog-table tr:hover td { background: var(--bg); }
+
+  .prog-ex {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  .arr { color: var(--red); margin: 0 0.3rem; }
+
+  /* PRINCIPLES */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 3rem;
+  }
+
+  .principle-card {
+    background: white;
+    padding: 1.8rem;
+  }
+
+  .p-number {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--rule);
+    margin-bottom: 0.8rem;
+  }
+
+  .p-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .p-text {
+    font-size: 0.82rem;
+    color: var(--ink3);
+    line-height: 1.65;
+  }
+
+  /* MILESTONE TABLE */
+  .milestone-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0;
+    border: 1px solid var(--rule);
+    margin-bottom: 3rem;
+    overflow: hidden;
+  }
+
+  .milestone-month {
+    background: var(--ink);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid #2e2a27;
+  }
+
+  .milestone-month-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.8rem;
+    line-height: 1;
+    color: #c8b89a;
+    letter-spacing: -1.5px;
+  }
+
+  .milestone-month-label {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #5a5550;
+    margin-top: 0.3rem;
+  }
+
+  .milestone-items {
+    background: white;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.8rem 2rem;
+  }
+
+  .milestone-item {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+
+  .milestone-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    margin-top: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .milestone-text {
+    font-size: 0.84rem;
+    color: var(--ink2);
+    line-height: 1.4;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-text {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink4);
+  }
+
+  .footer-legend {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink4);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  @media (max-width: 700px) {
+    main { padding: 1.2rem; }
+    .header-inner { padding: 1rem 1.2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { border-left: none; border-top: 1px solid #2e2a27; }
+    .week-grid { grid-template-columns: repeat(4, 1fr); }
+    .milestone-row { grid-template-columns: 1fr; }
+    .milestone-month { flex-direction: row; align-items: center; gap: 1rem; }
+    .phase-hero { flex-direction: column; }
+    .phase-num-block { min-width: auto; font-size: 3rem; padding: 1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-block">
+      <h1>Calisthenics <em>Mastery</em></h1>
+      <div class="sub">Months 7–12 · Advanced Program</div>
+    </div>
+    <div class="phase-nav">
+      <button class="phase-btn active" onclick="show(0)">Overview</button>
+      <button class="phase-btn" onclick="show(1)">Phase 4 — Month 7–8</button>
+      <button class="phase-btn" onclick="show(2)">Phase 5 — Month 9–10</button>
+      <button class="phase-btn" onclick="show(3)">Phase 6 — Month 11–12</button>
+      <button class="phase-btn" onclick="show(4)">Progressions</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══════ OVERVIEW ═══════ -->
+<section class="phase-section active" id="s0">
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Month 7 Entry Point · Advanced</div>
+      <div class="hero-title">Year One<br><span>Mastery</span></div>
+      <p class="hero-desc">You arrive here with a muscle-up attempt under your belt, clean pistol squats on both legs, ring dips, wall HSPU, and a full L-sit. That is not a beginner. This program treats you accordingly. The next 6 months are about refining elite skills, acquiring genuine gymnastics-level strength, and making the extraordinary feel ordinary.</p>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat">
+        <span class="stat-label">Duration</span>
+        <span class="stat-val">6 Months</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-label">Schedule</span>
+        <span class="stat-val">6 Days / 1 Rest</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-label">Session</span>
+        <span class="stat-val">40–55 min</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-label">Primary Focus</span>
+        <span class="stat-val">Skill Mastery + Max Strength</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-label">Rings</span>
+        <span class="stat-val">Central to every day</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-label">Split</span>
+        <span class="stat-val">Push / Pull / Legs + Skill Days</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-heading">What You Arrive With <span class="sec-heading-sub">Entry Standards</span></div>
+  <div class="bring-grid">
+    <div class="bring-card">
+      <div class="bring-icon">Push</div>
+      <div class="bring-val">Archer push-up, clean Wall HSPU, ring dips ×10, pseudo planche lean</div>
+      <div class="bring-note">Phase 4 starts with one-arm push-up development from day one</div>
+    </div>
+    <div class="bring-card">
+      <div class="bring-icon">Pull</div>
+      <div class="bring-val">10+ clean pull-ups, muscle-up attempts / first rep, front lever tuck</div>
+      <div class="bring-note">Phase 4 builds to consistent ring muscle-ups and front lever pulls</div>
+    </div>
+    <div class="bring-card">
+      <div class="bring-icon">Legs</div>
+      <div class="bring-val">Full pistol squat both legs, Nordic curl negatives, shrimp squat</div>
+      <div class="bring-note">Phase 4 adds weighted pistol, full Nordic, and plyometric progressions</div>
+    </div>
+    <div class="bring-card">
+      <div class="bring-icon">Core</div>
+      <div class="bring-val">Full L-sit 15+ sec, dragon flag, toes-to-bar, hollow body</div>
+      <div class="bring-note">Phase 4 builds to V-sit, dragon flag reps, and hanging windshield wipers</div>
+    </div>
+    <div class="bring-card">
+      <div class="bring-icon">Rings ◎</div>
+      <div class="bring-val">Ring dips ×10, ring L-sit tuck, ring push-ups, false grip row</div>
+      <div class="bring-note">Phase 4 moves into ring muscle-ups, L-sit on rings, ring HSPU work</div>
+    </div>
+    <div class="bring-card">
+      <div class="bring-icon">Handstand</div>
+      <div class="bring-val">Wall handstand hold 30+ sec, HSPU on wall, kick-up practice</div>
+      <div class="bring-note">Phase 4 is serious freestanding work: 10+ sec hold and HSPU attempts</div>
+    </div>
+  </div>
+
+  <div class="sec-heading">The New Split <span class="sec-heading-sub">Modified Push/Pull/Legs</span></div>
+  <p style="font-size:0.88rem;color:var(--ink3);margin-bottom:1.5rem;max-width:700px">
+    The 6-day PPL structure continues, but each phase introduces a dedicated <strong>Skill Day</strong> on Saturday to replace the general full-body day. Skill Days are lower volume but higher neurological demand — freestanding handstand, muscle-up consistency, planche progression. These are the sessions that separate athletes from people who exercise.
+  </p>
+
+  <div class="week-grid">
+    <div class="day-card"><div class="day-num">Mon</div><div class="day-title">Push A</div><span class="day-badge badge-push">Primary Push</span></div>
+    <div class="day-card"><div class="day-num">Tue</div><div class="day-title">Pull A</div><span class="day-badge badge-pull">Primary Pull</span></div>
+    <div class="day-card"><div class="day-num">Wed</div><div class="day-title">Legs A</div><span class="day-badge badge-legs">Primary Legs</span></div>
+    <div class="day-card"><div class="day-num">Thu</div><div class="day-title">Push B</div><span class="day-badge badge-push">Ring Push</span></div>
+    <div class="day-card"><div class="day-num">Fri</div><div class="day-title">Pull B</div><span class="day-badge badge-pull">Ring Pull</span></div>
+    <div class="day-card"><div class="day-num">Sat</div><div class="day-title">Skill Day</div><span class="day-badge badge-skill">Max Effort Skills</span></div>
+    <div class="day-card rest"><div class="day-num">Sun</div><div class="day-title">Rest</div><span class="day-badge badge-rest">Recovery</span></div>
+  </div>
+
+  <div class="sec-heading">The 3 Phases <span class="sec-heading-sub">at a Glance</span></div>
+  <div class="principles-grid">
+    <div class="principle-card">
+      <div class="p-number">04</div>
+      <div class="p-title">Phase 4 — Consolidation</div>
+      <div class="p-text">Months 7–8. Lock in your first muscle-ups. Build to weighted pull-ups and dips. Develop the one-arm push-up. Achieve 10 sec+ freestanding handstand. Introduce straddle planche lean and one-arm chin-up negatives.</div>
+    </div>
+    <div class="principle-card">
+      <div class="p-number">05</div>
+      <div class="p-title">Phase 5 — Specialisation</div>
+      <div class="p-text">Months 9–10. Consistent ring muscle-ups. Straddle front lever holds. Handstand push-up freestanding attempts. Nordic curls for reps. Ring handstand work begins. Advanced core: V-sit, hanging windshield wipers.</div>
+    </div>
+    <div class="principle-card">
+      <div class="p-number">06</div>
+      <div class="p-title">Phase 6 — Expression</div>
+      <div class="p-text">Months 11–12. You test the absolute limits of bodyweight. One-arm push-ups, free HSPU, front lever pulls, ring handstand push-ups. This is elite calisthenics — the same movements gymnasts train.</div>
+    </div>
+  </div>
+
+  <div class="sec-heading">Training Principles <span class="sec-heading-sub">Advanced Level</span></div>
+  <div class="principles-grid">
+    <div class="principle-card">
+      <div class="p-number">01</div>
+      <div class="p-title">Skill Before Volume</div>
+      <div class="p-text">Every session opens with your hardest skill work when the nervous system is freshest. Muscle-up, handstand, planche — these go first. Never bury them after fatigue sets in.</div>
+    </div>
+    <div class="principle-card">
+      <div class="p-number">02</div>
+      <div class="p-title">Frequency Over Intensity for Skills</div>
+      <div class="p-text">Handstand practice happens every single day — even 5 minutes before bed. Skill acquisition is neurological. The brain adapts through repetition, not through occasional all-out efforts.</div>
+    </div>
+    <div class="principle-card">
+      <div class="p-number">03</div>
+      <div class="p-title">Rest is 3 Minutes for Skill Sets</div>
+      <div class="p-text">When you're practising muscle-ups, handstand, or planche, rest 3 full minutes between sets. Fatigue ruins skill practice. Quality of attempt is everything.</div>
+    </div>
+    <div class="principle-card">
+      <div class="p-number">04</div>
+      <div class="p-title">Video Yourself</div>
+      <div class="p-text">At this level, form deviations are subtle and invisible from the inside. Film your handstands, your muscle-up transitions, your front lever. Weekly video review will accelerate progress more than any programme tweak.</div>
+    </div>
+    <div class="principle-card">
+      <div class="p-number">05</div>
+      <div class="p-title">Loaded Progressions</div>
+      <div class="p-text">When bodyweight isn't enough load, add a backpack with weight (start with 5kg / 10lb). Weighted pull-ups and dips are in this programme. They build the raw strength needed to unlock the harder skills.</div>
+    </div>
+    <div class="principle-card">
+      <div class="p-number">06</div>
+      <div class="p-title">Deload Every 6th Week</div>
+      <div class="p-text">At this intensity, every 6th week you drop volume by 40% but keep movement quality high. Do not skip deloads. The body adapts during recovery, not during training.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════ PHASE 4 ═══════ -->
+<section class="phase-section" id="s1">
+
+  <div class="phase-hero">
+    <div class="phase-num-block">04</div>
+    <div class="phase-info">
+      <div class="phase-label">Months 7–8</div>
+      <div class="phase-name">Consolidation</div>
+      <p class="phase-desc-text">Your first phase as a genuinely advanced athlete. The goal is to consolidate every skill from months 1–6 into reliable, repeatable strength — and start pushing into territory most people never reach. Muscle-ups become consistent. One-arm push-up work begins in earnest. Freestanding handstand gets real dedicated time. Everything is heavier, harder, and more precise.</p>
+    </div>
+  </div>
+
+  <div class="week-label">Weekly Schedule</div>
+  <div class="week-grid">
+    <div class="day-card"><div class="day-num">Mon</div><div class="day-title">Push A</div><span class="day-badge badge-push">OAP + HSPU</span></div>
+    <div class="day-card"><div class="day-num">Tue</div><div class="day-title">Pull A</div><span class="day-badge badge-pull">Muscle-Up + Weighted</span></div>
+    <div class="day-card"><div class="day-num">Wed</div><div class="day-title">Legs A</div><span class="day-badge badge-legs">Weighted Pistol + Nordic</span></div>
+    <div class="day-card"><div class="day-num">Thu</div><div class="day-title">Push B</div><span class="day-badge badge-rings">Ring Push + Planche</span></div>
+    <div class="day-card"><div class="day-num">Fri</div><div class="day-title">Pull B</div><span class="day-badge badge-pull">Front Lever + OAC Neg</span></div>
+    <div class="day-card"><div class="day-num">Sat</div><div class="day-title">Skill Day</div><span class="day-badge badge-skill">Handstand Focus</span></div>
+    <div class="day-card rest"><div class="day-num">Sun</div><div class="day-title">Rest</div><span class="day-badge badge-rest">Recovery</span></div>
+  </div>
+
+  <div class="workouts-grid">
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Push A — Monday</div><div class="wc-sub">One-Arm Push-Up Development + HSPU</div></div>
+        <span class="day-badge badge-push">Push</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item warmup"><span class="ex-name">Warm-Up: Wrist prep, shoulder CARs, 10 pike push-ups, 5 min</span></li>
+        <li class="ex-item">
+          <div><div class="ex-name">Wall Handstand Push-Up <span class="skill-marker">★</span></div><div class="ex-note">Full ROM — head to floor, press to lockout. If you have 8+ clean reps, add deficit (hands on books).</div></div>
+          <div class="ex-sets">5 × 5–8</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">One-Arm Push-Up Negative (assisted or unassisted)</div><div class="ex-note">5-sec eccentric on one arm. Feet wide for stability. Build to full OAP over this phase.</div></div>
+          <div class="ex-sets">4 × 4–6 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Pseudo Planche Push-Up — Max Lean</div><div class="ex-note">Hands at hip crease, body tilted 45°+ forward. Scapulae protracted throughout.</div></div>
+          <div class="ex-sets">4 × 6–10</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Tuck Planche Hold</div><div class="ex-note">3 sec on, 2 sec rest, repeat. Aim for 15 sec total in tuck by end of phase.</div></div>
+          <div class="ex-sets">5 × 5–12 sec</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Ring Push-Up — Ring Turned Out (RTO) <span class="ring-marker">◎</span></div><div class="ex-note">Rings at chest height, turn out as far as possible at lockout.</div></div>
+          <div class="ex-sets">3 × 10–15</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Pull A — Tuesday</div><div class="wc-sub">Muscle-Up + Weighted Pulls</div></div>
+        <span class="day-badge badge-pull">Pull</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item warmup"><span class="ex-name">Warm-Up: Scapular pulls ×10, dead hang 45 sec, band dislocates</span></li>
+        <li class="ex-item">
+          <div><div class="ex-name">Ring Muscle-Up <span class="ring-marker">◎</span> <span class="skill-marker">★</span></div><div class="ex-note">If you have the rep: 5 sets of 1–3, rest 3 min. If not: transition drill — explosive pull to false grip + turnover, jump-assist the push.</div></div>
+          <div class="ex-sets">5 × 1–3</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Weighted Pull-Up (backpack 5–10kg)</div><div class="ex-note">Strict form. Full hang to chin over bar. Never sacrifice ROM for load.</div></div>
+          <div class="ex-sets">5 × 4–6</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">One-Arm Chin-Up Negative</div><div class="ex-note">Jump to top with one arm, 5–8 sec eccentric. Towel-assist for the other arm if needed. Build unilateral strength.</div></div>
+          <div class="ex-sets">4 × 3–5 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Front Lever Tuck Pulls <span class="ring-marker">◎</span></div><div class="ex-note">From front lever tuck position, pull up. Absolute lat power.</div></div>
+          <div class="ex-sets">4 × 4–6</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Dragon Flag — Slow Eccentric</div><div class="ex-note">6 sec lower. Full body lever from bench. The gold standard of core strength.</div></div>
+          <div class="ex-sets">4 × 5–7</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Legs A — Wednesday</div><div class="wc-sub">Weighted Pistol + Full Nordic</div></div>
+        <span class="day-badge badge-legs">Legs</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item warmup"><span class="ex-name">Warm-Up: Hip 90/90, leg swings, 10 bodyweight squats each leg</span></li>
+        <li class="ex-item">
+          <div><div class="ex-name">Weighted Pistol Squat (backpack or hold weight)</div><div class="ex-note">Start with 5kg. 3 sec eccentric, pause at bottom, explode up.</div></div>
+          <div class="ex-sets">5 × 5 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Full Nordic Curl</div><div class="ex-note">Feet anchored. Lower to floor under control. Use hands to get back. One of the most effective hamstring exercises on earth.</div></div>
+          <div class="ex-sets">4 × 5–8</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Shrimp Squat — Full Depth</div><div class="ex-note">Rear foot at hip, deep knee bend, thigh to calf. Progress: add deficit.</div></div>
+          <div class="ex-sets">4 × 6–10 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Explosive Pistol Squat (plyometric)</div><div class="ex-note">Squat on one leg, jump, land on same leg. Control the landing.</div></div>
+          <div class="ex-sets">3 × 5 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Natural Leg Curl (prone, hook feet under couch)</div><div class="ex-note">Pull heels toward glutes from lying position. Brutal hamstring isolation.</div></div>
+          <div class="ex-sets">3 × 8–12</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Push B — Thursday</div><div class="wc-sub">Ring Push + Planche Work ◎</div></div>
+        <span class="day-badge badge-rings">Rings</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item warmup"><span class="ex-name">Warm-Up: Ring support hold 20 sec × 3, wrist circles, shoulder rolls</span></li>
+        <li class="ex-item">
+          <div><div class="ex-name">Ring Dip — Weighted <span class="ring-marker">◎</span></div><div class="ex-note">Add 5kg backpack. RTO at lockout. If weighted is too hard: perfect bodyweight dips.</div></div>
+          <div class="ex-sets">5 × 5–8</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Straddle Planche Lean Hold <span class="ring-marker">◎</span></div><div class="ex-note">Legs wide (straddle), lean forward until near-horizontal. Counter-balance the legs.</div></div>
+          <div class="ex-sets">5 × 8–15 sec</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Deficit Handstand Push-Up (hands on books, head below) <span class="skill-marker">★</span></div><div class="ex-note">2–4 inch deficit. Increases ROM dramatically. Builds toward free HSPU.</div></div>
+          <div class="ex-sets">4 × 4–6</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Ring L-Sit → Ring V-Sit attempt <span class="ring-marker">◎</span></div><div class="ex-note">From L-sit, press legs up past horizontal. Even a small angle gain is progress.</div></div>
+          <div class="ex-sets">4 × 10–20 sec</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">One-Arm Push-Up (floor — attempt or negative)</div><div class="ex-note">Consolidate: if you have it, do 3 clean reps each side. If not, continue OAP negatives.</div></div>
+          <div class="ex-sets">4 × 2–5 each</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Pull B — Friday</div><div class="wc-sub">Front Lever + OAC Negatives ◎</div></div>
+        <span class="day-badge badge-pull">Pull</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item warmup"><span class="ex-name">Warm-Up: Dead hang 60 sec, scapular circles, band pull-aparts</span></li>
+        <li class="ex-item">
+          <div><div class="ex-name">Front Lever Tuck Hold → Straddle Attempt <span class="ring-marker">◎</span></div><div class="ex-note">Work tuck front lever for time. Once 15+ sec, begin straightening one leg at a time.</div></div>
+          <div class="ex-sets">5 × 8–15 sec</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Front Lever Pull (tuck) <span class="ring-marker">◎</span></div><div class="ex-note">From tuck front lever, row up. Most brutal lat exercise that exists.</div></div>
+          <div class="ex-sets">4 × 4–6</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">One-Arm Chin-Up Negative (bar or ring)</div><div class="ex-note">8 sec eccentric. Alternate arms. A single clean one-arm chin-up is a 1–2 year goal — this is how you build it.</div></div>
+          <div class="ex-sets">4 × 3–4 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Hanging Windshield Wipers</div><div class="ex-note">Legs straight, rotate side to side with control. Core anti-rotation under extreme load.</div></div>
+          <div class="ex-sets">3 × 8–12</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">V-Sit attempt (floor or rings)</div><div class="ex-note">From L-sit, compress hip flexors and push legs above horizontal. Even 5° above horizontal is progress.</div></div>
+          <div class="ex-sets">4 × 10–15 sec</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Skill Day — Saturday</div><div class="wc-sub">Freestanding Handstand Focus ★</div></div>
+        <span class="day-badge badge-skill">Skills</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item warmup"><span class="ex-name">Warm-Up: Wrist prep 3 min, shoulder mobility, pirouettes, cat-cow</span></li>
+        <li class="ex-item">
+          <div><div class="ex-name">Freestanding Handstand Kick-Up Practice <span class="skill-marker">★</span></div><div class="ex-note">15 min dedicated. Quality over quantity. Find the balance point — it's a tiny window. Film yourself.</div></div>
+          <div class="ex-sets">15 min practice</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Freestanding HSPU Attempt <span class="skill-marker">★</span></div><div class="ex-note">Against wall, try to get 1cm of air below head. Even pressing slightly off the wall counts as progress.</div></div>
+          <div class="ex-sets">5 × attempts</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Ring Muscle-Up — Quality Reps <span class="ring-marker">◎</span></div><div class="ex-note">Today: slow, perfect muscle-ups. 2 sec pull, controlled transition, locked out dip. No kipping.</div></div>
+          <div class="ex-sets">5 × 1–3</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Tuck Planche Hold</div><div class="ex-note">Max hold attempts. Rest 3 min between. Aim for 20 sec by end of Phase 4.</div></div>
+          <div class="ex-sets">5 × max hold</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Max Pull-Up Test (once per month only)</div><div class="ex-note">Record this. Your number should climb every month.</div></div>
+          <div class="ex-sets">1 × max</div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ PHASE 5 ═══════ -->
+<section class="phase-section" id="s2">
+
+  <div class="phase-hero">
+    <div class="phase-num-block">05</div>
+    <div class="phase-info">
+      <div class="phase-label">Months 9–10</div>
+      <div class="phase-name">Specialisation</div>
+      <p class="phase-desc-text">The midpoint of your second year. Skills acquired in Phase 4 are now being refined and extended. Muscle-ups are consistent — now make them strict and strung together. The handstand is approaching 10+ seconds freestanding. Straddle front lever hold enters. Ring handstand work begins. The sheer difficulty of what you're doing every day now is remarkable.</p>
+    </div>
+  </div>
+
+  <div class="week-label">Weekly Schedule</div>
+  <div class="week-grid">
+    <div class="day-card"><div class="day-num">Mon</div><div class="day-title">Push A</div><span class="day-badge badge-push">Free HSPU + OAP</span></div>
+    <div class="day-card"><div class="day-num">Tue</div><div class="day-title">Pull A</div><span class="day-badge badge-pull">Strict MU + Straddle FL</span></div>
+    <div class="day-card"><div class="day-num">Wed</div><div class="day-title">Legs A</div><span class="day-badge badge-legs">Heavy Pistol + Plyos</span></div>
+    <div class="day-card"><div class="day-num">Thu</div><div class="day-title">Push B</div><span class="day-badge badge-rings">Ring HS + Planche</span></div>
+    <div class="day-card"><div class="day-num">Fri</div><div class="day-title">Pull B</div><span class="day-badge badge-pull">OAC + V-Sit</span></div>
+    <div class="day-card"><div class="day-num">Sat</div><div class="day-title">Skill Day</div><span class="day-badge badge-skill">HS + MU Combos</span></div>
+    <div class="day-card rest"><div class="day-num">Sun</div><div class="day-title">Rest</div><span class="day-badge badge-rest">Full Recovery</span></div>
+  </div>
+
+  <div class="workouts-grid">
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Push A — Monday</div><div class="wc-sub">Free HSPU + OAP Mastery</div></div>
+        <span class="day-badge badge-push">Push</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item">
+          <div><div class="ex-name">Freestanding HSPU Attempt / Wall HSPU Deficit <span class="skill-marker">★</span></div><div class="ex-note">If freestanding: 5 attempts per set, quality only. Otherwise: 4 inch deficit on wall, strict form.</div></div>
+          <div class="ex-sets">5 × 3–5</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Full One-Arm Push-Up</div><div class="ex-note">Both feet or one — whatever you're at. 3 sec down, 1 sec pause, explode. This is the standard now.</div></div>
+          <div class="ex-sets">5 × 3–6 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Straddle Planche Hold (floor or bars)</div><div class="ex-note">Legs wide, hips at shoulder height. Much harder than tuck. Shoulder and core compression.</div></div>
+          <div class="ex-sets">5 × 5–12 sec</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Ring Dip — Weighted + Slow Eccentric <span class="ring-marker">◎</span></div><div class="ex-note">4 sec down. Add 7.5–10kg. Strength endurance for ring skills.</div></div>
+          <div class="ex-sets">4 × 5–6</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Planche Push-Up attempt (tuck planche PU)</div><div class="ex-note">From tuck planche hold, attempt a push-up. This is the goal movement for Phase 6.</div></div>
+          <div class="ex-sets">4 × 2–5</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Pull A — Tuesday</div><div class="wc-sub">Strict Muscle-Up + Straddle FL ◎</div></div>
+        <span class="day-badge badge-pull">Pull</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item">
+          <div><div class="ex-name">Strict Ring Muscle-Up <span class="ring-marker">◎</span> <span class="skill-marker">★</span></div><div class="ex-note">No kip. Pull all the way to hips, not just chin. The strict version is dramatically harder.</div></div>
+          <div class="ex-sets">5 × 2–5</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Straddle Front Lever Hold <span class="ring-marker">◎</span></div><div class="ex-note">One leg tucked, one extended — or both extended in straddle. Work toward full front lever.</div></div>
+          <div class="ex-sets">5 × 6–12 sec</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Weighted Chin-Up (12–15kg)</div></div>
+          <div class="ex-sets">4 × 4–6</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">One-Arm Chin-Up Negative — Bar <span class="skill-marker">★</span></div><div class="ex-note">10 sec eccentric if possible. The longer the negative, the faster the strength gain.</div></div>
+          <div class="ex-sets">4 × 3 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">V-Sit Hold (floor + rings)</div><div class="ex-note">Legs angled above horizontal. The next progression after L-sit mastery.</div></div>
+          <div class="ex-sets">4 × 10–20 sec</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Legs A — Wednesday</div><div class="wc-sub">Heavy Pistol + Explosive Work</div></div>
+        <span class="day-badge badge-legs">Legs</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item">
+          <div><div class="ex-name">Weighted Pistol Squat (10–15kg)</div><div class="ex-note">Hold weight at chest. Full depth. 3 sec eccentric, 1 sec pause at bottom.</div></div>
+          <div class="ex-sets">5 × 5 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Nordic Curl — Tempo Variations</div><div class="ex-note">Mix: 1 set max, 1 set 6-sec eccentric, 1 set explosive curl. Attack the hamstrings from every angle.</div></div>
+          <div class="ex-sets">4 × 5–8</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Deficit Shrimp Squat (front foot elevated)</div><div class="ex-note">3 inch deficit. Dramatically increases knee flexion and hip flexor demand.</div></div>
+          <div class="ex-sets">4 × 6–8 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Broad Jump → Pistol Landing</div><div class="ex-note">Jump forward, land on one leg in pistol squat position. Power + stability combination.</div></div>
+          <div class="ex-sets">4 × 5 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Dragon Flag — Full Sets</div><div class="ex-note">3 sec lower, 1 sec pause at horizontal, 3 sec raise. Full control throughout.</div></div>
+          <div class="ex-sets">4 × 6–10</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Push B — Thursday</div><div class="wc-sub">Ring Handstand + Planche ◎</div></div>
+        <span class="day-badge badge-rings">Rings</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item">
+          <div><div class="ex-name">Ring Handstand Hold <span class="ring-marker">◎</span> <span class="skill-marker">★</span></div><div class="ex-note">Rings at shoulder height, kick up to handstand. The most advanced ring skill. Even 3 sec is remarkable.</div></div>
+          <div class="ex-sets">5 × attempts</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Ring Push-Up — Feet Elevated + RTO <span class="ring-marker">◎</span></div><div class="ex-note">Feet on chair. Full ROM. RTO at lockout. Extremely demanding.</div></div>
+          <div class="ex-sets">4 × 8–12</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Straddle Planche Lean (rings) <span class="ring-marker">◎</span></div><div class="ex-note">Ring instability makes this dramatically harder than floor version.</div></div>
+          <div class="ex-sets">5 × 6–12 sec</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Tuck Planche Push-Up</div><div class="ex-note">From tuck planche hold, one full range push-up. Even half reps count.</div></div>
+          <div class="ex-sets">4 × 3–6</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">One-Arm Push-Up — Elevated (fist on step for ROM)</div><div class="ex-note">1 inch deficit. Elbow stays in, body doesn't rotate.</div></div>
+          <div class="ex-sets">3 × 4–6 each</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Pull B — Friday</div><div class="wc-sub">OAC Negatives + V-Sit ◎</div></div>
+        <span class="day-badge badge-pull">Pull</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item">
+          <div><div class="ex-name">One-Arm Chin-Up — Towel Assist <span class="skill-marker">★</span></div><div class="ex-note">Second hand lightly holds a towel hanging from the bar. Pulls with the towel arm as little as possible.</div></div>
+          <div class="ex-sets">5 × 2–3 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Straddle Front Lever Pulls <span class="ring-marker">◎</span></div><div class="ex-note">From straddle front lever, pull body up. Expect only 2–4 reps. That's normal.</div></div>
+          <div class="ex-sets">4 × 2–5</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Ring V-Sit Hold <span class="ring-marker">◎</span></div><div class="ex-note">Both legs angled above horizontal. Rings make the compression effort substantially higher.</div></div>
+          <div class="ex-sets">4 × 10–20 sec</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Hanging L-Sit → Windshield Wiper combo</div></div>
+          <div class="ex-sets">3 × 8–12</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Back Lever (tuck or straddle) <span class="ring-marker">◎</span></div><div class="ex-note">The counterpart to the front lever. From support, rotate backward to horizontal. Bicep tendon work.</div></div>
+          <div class="ex-sets">4 × 8–15 sec</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Skill Day — Saturday</div><div class="wc-sub">HS Mastery + MU Combos ★</div></div>
+        <span class="day-badge badge-skill">Skills</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item">
+          <div><div class="ex-name">Freestanding Handstand — 20 min block <span class="skill-marker">★</span></div><div class="ex-note">Goal: 15 sec freestanding by end of Phase 5. Film every session. Focus on hollow body alignment, not just balance.</div></div>
+          <div class="ex-sets">20 min</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Ring Muscle-Up → Ring Dip Combo <span class="ring-marker">◎</span></div><div class="ex-note">Muscle-up, then add dips at the top before coming down. 1 MU + 2–3 dips = 1 rep.</div></div>
+          <div class="ex-sets">4 × 1–3</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Planche Holds — Max Time Attempts</div><div class="ex-note">Best version you have. Rest 3 min. Try to beat previous personal best.</div></div>
+          <div class="ex-sets">5 × max hold</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Ring Handstand Kick-Up Practice <span class="ring-marker">◎</span></div><div class="ex-note">10 attempts. Focus on getting comfortable inverted on unstable rings.</div></div>
+          <div class="ex-sets">10 attempts</div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ PHASE 6 ═══════ -->
+<section class="phase-section" id="s3">
+
+  <div class="phase-hero">
+    <div class="phase-num-block">06</div>
+    <div class="phase-info">
+      <div class="phase-label">Months 11–12</div>
+      <div class="phase-name">Expression</div>
+      <p class="phase-desc-text">This is the final phase of your first year and the summit of this program. You are now training movements that place you in the top fraction of a percent of all people who train. A consistent one-arm push-up. Freestanding HSPU attempts. Ring muscle-ups chained for reps. Front lever holds. These movements are the benchmark of elite gymnastics-style calisthenics. Celebrate every single rep.</p>
+    </div>
+  </div>
+
+  <div class="week-label">Weekly Schedule</div>
+  <div class="week-grid">
+    <div class="day-card"><div class="day-num">Mon</div><div class="day-title">Push A</div><span class="day-badge badge-push">Free HSPU + Planche PU</span></div>
+    <div class="day-card"><div class="day-num">Tue</div><div class="day-title">Pull A</div><span class="day-badge badge-pull">OAC + Full FL</span></div>
+    <div class="day-card"><div class="day-num">Wed</div><div class="day-title">Legs A</div><span class="day-badge badge-legs">Max Strength + Power</span></div>
+    <div class="day-card"><div class="day-num">Thu</div><div class="day-title">Push B</div><span class="day-badge badge-rings">Ring HSPU + OAP Ring</span></div>
+    <div class="day-card"><div class="day-num">Fri</div><div class="day-title">Pull B</div><span class="day-badge badge-pull">FL Pulls + Back Lever</span></div>
+    <div class="day-card"><div class="day-num">Sat</div><div class="day-title">Skill Day</div><span class="day-badge badge-skill">Peak Expression</span></div>
+    <div class="day-card rest"><div class="day-num">Sun</div><div class="day-title">Rest</div><span class="day-badge badge-rest">Full Recovery</span></div>
+  </div>
+
+  <div class="workouts-grid">
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Push A — Monday</div><div class="wc-sub">Free HSPU + Planche Push-Up</div></div>
+        <span class="day-badge badge-push">Push</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item">
+          <div><div class="ex-name">Freestanding HSPU <span class="skill-marker">★</span></div><div class="ex-note">Kick up, find balance, attempt the press. Even 2–3 cm off the floor is a freestanding HSPU. That counts.</div></div>
+          <div class="ex-sets">6 × attempts</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">One-Arm Push-Up — Deficit <span class="skill-marker">★</span></div><div class="ex-note">Fist on elevated surface, full depth. Progress to floor deficit. Both sides.</div></div>
+          <div class="ex-sets">5 × 4–8 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Tuck Planche Push-Up → Straddle Planche Push-Up</div><div class="ex-note">From whatever planche variation you hold, do a push-up. Full range if possible.</div></div>
+          <div class="ex-sets">5 × 3–6</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Ring Dip — Weighted 12.5–15kg <span class="ring-marker">◎</span></div></div>
+          <div class="ex-sets">4 × 5–6</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Handstand Walk Attempts (wall to free)</div><div class="ex-note">From wall, push off and take 1–3 steps. Handstand walking is the fun bonus skill at this level.</div></div>
+          <div class="ex-sets">5 attempts</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Pull A — Tuesday</div><div class="wc-sub">OAC + Full Front Lever ◎</div></div>
+        <span class="day-badge badge-pull">Pull</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item">
+          <div><div class="ex-name">One-Arm Chin-Up — Minimal Assist <span class="skill-marker">★</span></div><div class="ex-note">Fingertip touch on towel only. Aim for first unassisted rep by end of month 12. It may take longer — that's fine.</div></div>
+          <div class="ex-sets">5 × 1–3 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Full Front Lever Hold (tuck → straddle → full) <span class="ring-marker">◎</span></div><div class="ex-note">Work your best variation. A 5-sec full front lever is world-class.</div></div>
+          <div class="ex-sets">5 × 5–10 sec</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Ring Muscle-Up × Reps <span class="ring-marker">◎</span></div><div class="ex-note">Aim for sets of 5 clean muscle-ups. No kip, no worm.</div></div>
+          <div class="ex-sets">4 × 3–6</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Weighted Chin-Up (15–20kg)</div></div>
+          <div class="ex-sets">4 × 3–5</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Dragon Flag — Slow Breathing (hold at horizontal)</div><div class="ex-note">Lower to horizontal, breathe 3 times, raise back. Core compression under near-max load.</div></div>
+          <div class="ex-sets">4 × 5–8</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Legs A — Wednesday</div><div class="wc-sub">Maximum Strength + Power</div></div>
+        <span class="day-badge badge-legs">Legs</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item">
+          <div><div class="ex-name">Weighted Pistol Squat (15–20kg)</div><div class="ex-note">This is now equivalent to a heavy barbell front squat for a normal gym-goer. Respect the load.</div></div>
+          <div class="ex-sets">5 × 4–5 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Full Nordic Curl — Max Reps</div><div class="ex-note">No assistance. This is the pinnacle of hamstring bodyweight strength. 5+ reps is excellent.</div></div>
+          <div class="ex-sets">5 × max</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Shrimp Squat — Weighted (hold weight)</div></div>
+          <div class="ex-sets">4 × 6–8 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Plyometric Pistol → Box Landing</div><div class="ex-note">Explode from pistol, land on elevated surface (step, box). Maximum power output.</div></div>
+          <div class="ex-sets">4 × 5 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">V-Sit Hold + Compression Reps</div><div class="ex-note">Hold V-sit, then slowly lower and raise legs. Hip flexor compression at maximum.</div></div>
+          <div class="ex-sets">4 × 15–25 sec</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Push B — Thursday</div><div class="wc-sub">Ring HSPU + OAP on Rings ◎</div></div>
+        <span class="day-badge badge-rings">Rings</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item">
+          <div><div class="ex-name">Ring Handstand Push-Up (negative) <span class="ring-marker">◎</span> <span class="skill-marker">★</span></div><div class="ex-note">From ring handstand, lower slowly. The most advanced push movement in calisthenics. Even one quality negative is exceptional.</div></div>
+          <div class="ex-sets">5 × 1–3</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">One-Arm Ring Push-Up (one ring only) <span class="ring-marker">◎</span></div><div class="ex-note">One hand on ring, one on floor. Transition toward full one-arm ring push-up.</div></div>
+          <div class="ex-sets">4 × 3–6 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Straddle / Full Planche Hold</div><div class="ex-note">Your best version. Rest 3 min between sets. This is max effort neurological work.</div></div>
+          <div class="ex-sets">5 × max hold</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Ring L-Sit → V-Sit Flow <span class="ring-marker">◎</span></div><div class="ex-note">Hold L-sit, press to V-sit, return. 1 full rep. The most elegant demonstration of ring strength.</div></div>
+          <div class="ex-sets">4 × 3–8 reps</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Deficit HSPU (5+ inch deficit)</div><div class="ex-note">Maximum shoulder strength. Head well below hands.</div></div>
+          <div class="ex-sets">4 × 4–6</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Pull B — Friday</div><div class="wc-sub">FL Pulls + Back Lever ◎</div></div>
+        <span class="day-badge badge-pull">Pull</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item">
+          <div><div class="ex-name">Front Lever Pulls — Full or Straddle <span class="ring-marker">◎</span></div><div class="ex-note">The absolute standard of pulling strength. 5 reps = extraordinary.</div></div>
+          <div class="ex-sets">5 × 3–5</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">One-Arm Chin-Up — Max Attempt <span class="skill-marker">★</span></div><div class="ex-note">Minimal assist. Go for the first clean unassisted rep. Record it.</div></div>
+          <div class="ex-sets">5 × 1–2 each</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Back Lever Hold (straddle → full) <span class="ring-marker">◎</span></div><div class="ex-note">Rotate backward from rings to horizontal. Keep arms straight. Equal priority to front lever.</div></div>
+          <div class="ex-sets">5 × 6–12 sec</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Hanging Windshield Wipers — Weighted</div><div class="ex-note">Hold light weight between feet. Oblique anti-rotation under load.</div></div>
+          <div class="ex-sets">3 × 8–12</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Full V-Sit + Compression Work</div></div>
+          <div class="ex-sets">4 × 15–25 sec</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="workout-card">
+      <div class="wc-header">
+        <div><div class="wc-title">Skill Day — Saturday</div><div class="wc-sub">Peak Expression — Your Best ★</div></div>
+        <span class="day-badge badge-skill">Skills</span>
+      </div>
+      <ul class="exercise-list">
+        <li class="ex-item">
+          <div><div class="ex-name">Freestanding Handstand — Max Hold <span class="skill-marker">★</span></div><div class="ex-note">20 min. Target: 20+ sec freestanding by end of month 12. Record your longest hold each Saturday.</div></div>
+          <div class="ex-sets">20 min</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Freestanding HSPU — Max Quality <span class="skill-marker">★</span></div><div class="ex-note">Every attempt counts. Even getting to the bottom and pressing 2 cm is progress.</div></div>
+          <div class="ex-sets">6 × attempts</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Ring Muscle-Up — Max Rep Set <span class="ring-marker">◎</span></div><div class="ex-note">Once a month: max clean muscle-ups. Record the number. This is your benchmark.</div></div>
+          <div class="ex-sets">1 × max</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Planche Hold — Max Time</div><div class="ex-note">Record your best. Rest 3 min. One more attempt.</div></div>
+          <div class="ex-sets">3 × max</div>
+        </li>
+        <li class="ex-item">
+          <div><div class="ex-name">Free Choice — Your Weakest Skill</div><div class="ex-note">Spend 10 min on whatever you find hardest. The bottleneck is always somewhere specific — attack it.</div></div>
+          <div class="ex-sets">10 min</div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ PROGRESSIONS ═══════ -->
+<section class="phase-section" id="s4">
+
+  <div class="sec-heading">Progression Ladders <span class="sec-heading-sub">Months 7–12</span></div>
+  <p style="font-size:0.88rem;color:var(--ink3);margin-bottom:2rem;max-width:700px">These are the continuation of the progression chains from the first 6 months. Each entry point assumes mastery of the previous program's end state.</p>
+
+  <div class="prog-table-wrap">
+    <table class="prog-table">
+      <thead>
+        <tr>
+          <th>Movement</th>
+          <th>Phase 4 Entry (Month 7–8)</th>
+          <th>Phase 5 Target (Month 9–10)</th>
+          <th>Phase 6 Target (Month 11–12)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="prog-ex">Push (Horizontal)</td>
+          <td>Archer PU <span class="arr">→</span> OAP Negative <span class="arr">→</span> Assisted OAP</td>
+          <td>Full OAP both sides <span class="arr">→</span> OAP with Deficit</td>
+          <td>Weighted OAP <span class="arr">→</span> OAP on Ring <span class="arr">→</span> Clapping OAP</td>
+        </tr>
+        <tr>
+          <td class="prog-ex">Push (Vertical)</td>
+          <td>Deficit Wall HSPU <span class="arr">→</span> Free HSPU Kick-Up</td>
+          <td>Free HSPU Attempts <span class="arr">→</span> 1–3 Free HSPU</td>
+          <td>Free HSPU for reps <span class="arr">→</span> Ring HSPU Negative <span class="arr">→</span> Handstand Walk</td>
+        </tr>
+        <tr>
+          <td class="prog-ex">Push (Planche)</td>
+          <td>Straddle Planche Lean <span class="arr">→</span> Tuck Planche Hold 15 sec</td>
+          <td>Tuck Planche PU <span class="arr">→</span> Straddle Planche Hold</td>
+          <td>Straddle Planche PU <span class="arr">→</span> Full Planche Hold</td>
+        </tr>
+        <tr>
+          <td class="prog-ex">Pull (Vertical)</td>
+          <td>Weighted PU 10kg <span class="arr">→</span> OAC Negative 8 sec</td>
+          <td>OAC Towel Assist <span class="arr">→</span> Weighted PU 15kg</td>
+          <td>OAC Minimal Assist <span class="arr">→</span> Full OAC <span class="arr">→</span> Weighted PU 20kg</td>
+        </tr>
+        <tr>
+          <td class="prog-ex">Pull (Lever)</td>
+          <td>Front Lever Tuck Pulls <span class="arr">→</span> Straddle FL Hold 8 sec</td>
+          <td>Straddle FL Pulls <span class="arr">→</span> Full FL Hold 5 sec</td>
+          <td>Full FL Pulls <span class="arr">→</span> Back Lever Straddle <span class="arr">→</span> Full Back Lever</td>
+        </tr>
+        <tr>
+          <td class="prog-ex">Rings ◎</td>
+          <td>Weighted Ring Dip <span class="arr">→</span> Strict Muscle-Up <span class="arr">→</span> Ring L-Sit</td>
+          <td>Muscle-Up Reps ×5 <span class="arr">→</span> Ring Handstand Hold <span class="arr">→</span> Ring V-Sit</td>
+          <td>Ring HSPU Negative <span class="arr">→</span> OAP on Ring <span class="arr">→</span> Ring MU ×5 strict</td>
+        </tr>
+        <tr>
+          <td class="prog-ex">Core</td>
+          <td>V-Sit Attempt <span class="arr">→</span> Dragon Flag Reps <span class="arr">→</span> Windshield Wipers</td>
+          <td>V-Sit 15 sec <span class="arr">→</span> Hanging V-Hold <span class="arr">→</span> Weighted Wipers</td>
+          <td>V-Sit to L-Sit flow <span class="arr">→</span> Dragon Flag slow sets <span class="arr">→</span> Ring V-Sit</td>
+        </tr>
+        <tr>
+          <td class="prog-ex">Legs</td>
+          <td>Weighted Pistol 5–10kg <span class="arr">→</span> Nordic Curl reps <span class="arr">→</span> Shrimp Deficit</td>
+          <td>Weighted Pistol 12.5kg <span class="arr">→</span> Nordic Curl ×8 <span class="arr">→</span> Plyo Pistol to Box</td>
+          <td>Weighted Pistol 20kg <span class="arr">→</span> Nordic Curl ×12 <span class="arr">→</span> Weighted Shrimp</td>
+        </tr>
+        <tr>
+          <td class="prog-ex">Handstand</td>
+          <td>FS Handstand 5–10 sec <span class="arr">→</span> Free HSPU attempts</td>
+          <td>FS Handstand 15 sec <span class="arr">→</span> Free HSPU 1–3 reps</td>
+          <td>FS Handstand 20+ sec <span class="arr">→</span> HS Walk <span class="arr">→</span> Ring HS</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-heading">12-Month Milestone Targets <span class="sec-heading-sub">End of Phase Benchmarks</span></div>
+
+  <div class="milestone-row">
+    <div class="milestone-month">
+      <div class="milestone-month-num">8</div>
+      <div class="milestone-month-label">End of Phase 4</div>
+    </div>
+    <div class="milestone-items">
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">One-arm push-up negatives clean both sides, first full OAP reps</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Ring muscle-up consistent (3–5 reps)</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Freestanding handstand 5–10 sec</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Tuck planche hold 15–20 sec</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Weighted pull-up 10kg × 5</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Front lever tuck pulls 5 reps</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Weighted pistol 10kg both legs</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Full nordic curl unassisted</div></div>
+    </div>
+  </div>
+
+  <div class="milestone-row">
+    <div class="milestone-month">
+      <div class="milestone-month-num">10</div>
+      <div class="milestone-month-label">End of Phase 5</div>
+    </div>
+    <div class="milestone-items">
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Consistent OAP both sides 3–5 reps</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Strict ring muscle-up × 5</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Freestanding handstand 15 sec</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Straddle planche hold 8+ sec</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Straddle front lever hold 10 sec</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">OAC negatives — minimal assist</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Free HSPU 1–3 attempts with partial reps</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">V-sit hold 15+ sec on rings</div></div>
+    </div>
+  </div>
+
+  <div class="milestone-row">
+    <div class="milestone-month">
+      <div class="milestone-month-num">12</div>
+      <div class="milestone-month-label">End of Phase 6</div>
+    </div>
+    <div class="milestone-items">
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Freestanding HSPU 1–3 reps (or very close)</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">One-arm push-up 5+ reps each side</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Ring muscle-up × 5 strict reps</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Full or near-full front lever hold</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Freestanding handstand 20+ sec</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Ring HSPU negative (1 rep)</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">Weighted pistol 20kg both legs</div></div>
+      <div class="milestone-item"><div class="milestone-dot"></div><div class="milestone-text">OAC — first clean rep (or ongoing negatives)</div></div>
+    </div>
+  </div>
+
+  <div class="sec-heading">What Comes Next <span class="sec-heading-sub">Year 2 and Beyond</span></div>
+  <div class="principles-grid">
+    <div class="principle-card">
+      <div class="p-number">→</div>
+      <div class="p-title">Planche Mastery</div>
+      <div class="p-text">Full planche hold → planche push-ups → planche to handstand transition. A 2–4 year journey from where you are now. One of the rarest skills in human movement.</div>
+    </div>
+    <div class="principle-card">
+      <div class="p-number">→</div>
+      <div class="p-title">Iron Cross</div>
+      <div class="p-text">The iconic rings skill. Requires extraordinary pec and lat strength built over years. You now have the foundation — it's a 1–2 year goal from month 12.</div>
+    </div>
+    <div class="principle-card">
+      <div class="p-number">→</div>
+      <div class="p-title">Ring HSPU for Reps</div>
+      <div class="p-text">From the ring HSPU negatives you build in Phase 6, the full press becomes achievable in year 2. Possibly the most impressive combined skill in calisthenics.</div>
+    </div>
+    <div class="principle-card">
+      <div class="p-number">→</div>
+      <div class="p-title">One-Arm Chin-Up</div>
+      <div class="p-text">For most athletes this is a genuine 2–3 year goal from scratch. You arrive at month 12 with the negatives dialled in — the full rep is within reach in year 2.</div>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-text">Calisthenics Mastery · Months 7–12 · Advanced Program</div>
+  <div class="footer-legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>◎ Gymnastics Rings</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>★ Skill Work (CNS — do first)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Rest 3 min between skill sets</div>
+  </div>
+</footer>
+
+<script>
+  function show(n) {
+    document.querySelectorAll('.phase-section').forEach((s, i) => s.classList.toggle('active', i === n));
+    document.querySelectorAll('.phase-btn').forEach((b, i) => b.classList.toggle('active', i === n));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
